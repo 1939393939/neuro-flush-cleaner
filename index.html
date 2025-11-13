@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroFlush Cleaner App</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    input, button {
+      width: 85%;
+      padding: 12px;
+      border: none;
+      outline: none;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    input {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .toilet {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      margin: 10px 0;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toilet:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .status-clean {
+      color: #00ff88;
+      font-weight: bold;
+    }
+
+    .status-dirty {
+      color: #ff5555;
+      font-weight: bold;
+    }
+
+    .fixed-btn {
+      background: #00bcd4;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    .fixed-btn:hover {
+      background: #0097a7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="container">
+    <h2>NeuroFlush Cleaner Login</h2>
+    <input type="text" id="username" placeholder="Enter username" />
+    <input type="password" id="password" placeholder="Enter password" />
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboardPage" class="container hidden">
+    <h2>Toilet Status Dashboard</h2>
+    <div id="toiletList"></div>
+  </div>
+
+  <!-- Details Page -->
+  <div id="detailsPage" class="container hidden">
+    <h2>Toilet Details</h2>
+    <p><strong>Toilet ID:</strong> <span id="toiletId"></span></p>
+    <p><strong>Status:</strong> <span id="toiletStatus"></span></p>
+    <p><strong>Issue:</strong> <span id="toiletIssue"></span></p>
+    <p><strong>Last User:</strong> <span id="lastUser"></span></p>
+    <button class="fixed-btn" onclick="markFixed()">Fixed ✅</button>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <script>
+    // Mock Data
+    const toilets = [
+      { id: "Toilet 101", status: "Dirty", issue: "Odor Detected", user: "Student_1" },
+      { id: "Toilet 102", status: "Clean", issue: "None", user: "Student_2" },
+      { id: "Toilet 103", status: "Dirty", issue: "Sediments Left", user: "Student_5" }
+    ];
+
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      if (user === "cleaner" && pass === "1234") {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("dashboardPage").classList.remove("hidden");
+        loadDashboard();
+      } else {
+        alert("Invalid login! Try username: cleaner, password: 1234");
+      }
+    }
+
+    function loadDashboard() {
+      const list = document.getElementById("toiletList");
+      list.innerHTML = "";
+      toilets.forEach((t, i) => {
+        const div = document.createElement("div");
+        div.classList.add("toilet");
+        div.innerHTML = `
+          <p><strong>${t.id}</strong></p>
+          <p>Status: <span class="status-${t.status.toLowerCase()}">${t.status}</span></p>
+        `;
+        div.onclick = () => showDetails(i);
+        list.appendChild(div);
+      });
+    }
+
+    let currentToiletIndex = null;
+
+    function showDetails(index) {
+      currentToiletIndex = index;
+      const t = toilets[index];
+      document.getElementById("dashboardPage").classList.add("hidden");
+      document.getElementById("detailsPage").classList.remove("hidden");
+      document.getElementById("toiletId").textContent = t.id;
+      document.getElementById("toiletStatus").textContent = t.status;
+      document.getElementById("toiletIssue").textContent = t.issue;
+      document.getElementById("lastUser").textContent = t.user;
+    }
+
+    function markFixed() {
+      toilets[currentToiletIndex].status = "Clean";
+      toilets[currentToiletIndex].issue = "None";
+      alert("Toilet status updated to Clean ✅");
+      goBack();
+    }
+
+    function goBack() {
+      document.getElementById("detailsPage").classList.add("hidden");
+      document.getElementById("dashboardPage").classList.remove("hidden");
+      loadDashboard();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0078ff, #7f00ff);
+  color: #fff;
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  padding: 30px;
+  margin: 40px auto;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.input-field {
+  width: 80%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+}
+
+.btn {
+  background: #00c853;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #009624;
+  transform: scale(1.05);
+}
+
+.nav-bar {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 0 0 20px 20px;
+}
+
+.user-tag {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.toilet-container {
+  padding: 20px;
+}
+
+.toilet-card {
+  background: rgba(255,255,255,0.15);
+  margin: 15px 0;
+  padding: 15px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toilet-card:hover {
+  transform: scale(1.03);
+  background: rgba(255,255,255,0.25);
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-left: 10px;
+}
+
+.clean { background: #00e676; color: #fff; }
+.dirty { background: #ff3d00; color: #fff; }
+
+.details-container {
+  margin-top: 50px;
+  text-align: center;
+}
+
+h1, h2 {
+  color: #fff;
+}
